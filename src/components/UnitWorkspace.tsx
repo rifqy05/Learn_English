@@ -10,27 +10,33 @@ import {
   ClipboardCheck,
   FileText,
   Layers,
+  Lock,
   Mic,
   PenTool,
+  Star,
   Volume2,
 } from 'lucide-react';
 import { ALL_UNITS, getLevelMeta } from '../data';
 import type { LearningUnit, QuizQuestion, UserProgress, VocabItem } from '../types/curriculum';
 import { speakText } from '../utils/speech';
+import { buildCampaignNodes, computeUnitStars } from '../utils/gameEngine';
 import { computeUnitCompletion } from './DashboardView';
 import { InteractiveReader } from './InteractiveReader';
 import { SpeakingDictationLab } from './SpeakingDictationLab';
 import { WritingLab } from './WritingLab';
 import { QuizEngine } from './QuizEngine';
 
-type UnitTab = 'grammar' | 'vocab' | 'reading' | 'speaking' | 'writing' | 'quiz';
+export type UnitTab = 'grammar' | 'vocab' | 'reading' | 'speaking' | 'writing' | 'quiz';
 
 interface UnitWorkspaceProps {
   unit: LearningUnit;
   progress: UserProgress;
   savedVocabIds: Set<string>;
+  initialTab?: UnitTab;
+  onTabChange?: (tab: UnitTab) => void;
   onBackToCurriculum: () => void;
   onOpenUnit: (unitId: string) => void;
+  onOpenBossExam?: (examId: string) => void;
   onToggleCanDo: (canDoId: string) => void;
   onAddToSrs: (item: VocabItem) => void;
   onAddAllUnitVocabToSrs: (items: VocabItem[]) => void;
@@ -45,8 +51,11 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
   unit,
   progress,
   savedVocabIds,
+  initialTab = 'grammar',
+  onTabChange,
   onBackToCurriculum,
   onOpenUnit,
+  onOpenBossExam,
   onToggleCanDo,
   onAddToSrs,
   onAddAllUnitVocabToSrs,
@@ -56,20 +65,29 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
   onCompleteUnitQuiz,
   onRecordMistakes,
 }) => {
-  const [activeTab, setActiveTab] = React.useState<UnitTab>('grammar');
+  const [activeTab, setActiveTab] = React.useState<UnitTab>(initialTab);
   const levelMeta = getLevelMeta(unit.level);
   const completionPct = computeUnitCompletion(unit, progress);
+  const unitStars = computeUnitStars(unit, progress);
+  const campaignNodes = React.useMemo(() => buildCampaignNodes(progress), [progress]);
 
   React.useEffect(() => {
-    setActiveTab('grammar');
-  }, [unit.id]);
+    setActiveTab(initialTab);
+  }, [unit.id, initialTab]);
+
+  const handleSelectTab = (next: UnitTab) => {
+    setActiveTab(next);
+    onTabChange?.(next);
+  };
+
+  const currentNodeIdx = campaignNodes.findIndex((n) => n.id === unit.id);
+  const nextCampaignNode =
+    currentNodeIdx >= 0 && currentNodeIdx < campaignNodes.length - 1
+      ? campaignNodes[currentNodeIdx + 1]
+      : null;
 
   const currentIndex = ALL_UNITS.findIndex((u) => u.id === unit.id);
   const prevUnit = currentIndex > 0 ? ALL_UNITS[currentIndex - 1] : null;
-  const nextUnit =
-    currentIndex >= 0 && currentIndex < ALL_UNITS.length - 1
-      ? ALL_UNITS[currentIndex + 1]
-      : null;
 
   const tabs: {
     id: UnitTab;
@@ -97,10 +115,22 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F3D2E] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Kembali ke Peta Kurikulum
+            Kembali ke Peta Petualangan
           </button>
 
           <div className="flex items-center gap-3 font-mono text-xs tabular-nums">
+            <div className="flex items-center gap-0.5" title={`Bintang tahap ini: ${unitStars}/3`}>
+              {[1, 2, 3].map((st) => (
+                <Star
+                  key={st}
+                  className={`h-4 w-4 ${
+                    unitStars >= st
+                      ? 'fill-[#D9821E] text-[#D9821E]'
+                      : 'text-[#D3CCBE]'
+                  }`}
+                />
+              ))}
+            </div>
             <span
               className="rounded px-2 py-0.5 font-bold text-white"
               style={{ backgroundColor: levelMeta.color }}
@@ -131,7 +161,7 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => handleSelectTab(tab.id)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
                   active
                     ? 'bg-[#0F3D2E] text-white'
@@ -459,7 +489,7 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
         </div>
       )}
 
-      {/* Bottom Prev / Next Unit Navigation */}
+      {/* Bottom Prev / Next Campaign Stage Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DFD9CB] pt-5">
         {prevUnit ? (
           <button
@@ -474,15 +504,39 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
           <div />
         )}
 
-        {nextUnit && (
-          <button
-            type="button"
-            onClick={() => onOpenUnit(nextUnit.id)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0F3D2E] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#17523F]"
-          >
-            <span>Unit Berikutnya: {nextUnit.code} — {nextUnit.titleEn}</span>
-            <ArrowRight className="h-4 w-4" />
-          </button>
+        {nextCampaignNode && (
+          nextCampaignNode.status === 'locked' ? (
+            <div className="inline-flex items-center gap-2 rounded-lg border border-dashed border-[#C8C0AE] bg-[#FAF9F5] px-4 py-2.5 text-xs text-[#697871]">
+              <Lock className="h-3.5 w-3.5" />
+              <span>
+                Selesaikan Bacaan atau lulus Kuis Unit (≥50%) untuk membuka{' '}
+                <strong>{nextCampaignNode.code}</strong>
+              </span>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                if (nextCampaignNode.kind === 'unit' && nextCampaignNode.unitId) {
+                  onOpenUnit(nextCampaignNode.unitId);
+                } else if (nextCampaignNode.kind === 'boss' && nextCampaignNode.examId) {
+                  onOpenBossExam?.(nextCampaignNode.examId);
+                }
+              }}
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold text-white transition-colors ${
+                nextCampaignNode.kind === 'boss'
+                  ? 'bg-[#C8641E] hover:bg-[#AE5415]'
+                  : 'bg-[#0F3D2E] hover:bg-[#17523F]'
+              }`}
+            >
+              <span>
+                {nextCampaignNode.kind === 'boss'
+                  ? `Tantang ${nextCampaignNode.code}!`
+                  : `Tahap Berikutnya: ${nextCampaignNode.code} — ${nextCampaignNode.titleEn}`}
+              </span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          )
         )}
       </div>
     </div>

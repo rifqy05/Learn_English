@@ -7,10 +7,13 @@ import {
   ExternalLink,
   GraduationCap,
   Headphones,
+  Lock,
   PenTool,
+  Star,
 } from 'lucide-react';
 import { getLevelMeta, getUnitsByLevel, LEVELS_META } from '../data';
 import type { CefrLevelId, UserProgress } from '../types/curriculum';
+import { buildCampaignNodes } from '../utils/gameEngine';
 import { computeUnitCompletion } from './DashboardView';
 
 interface CurriculumViewProps {
@@ -30,6 +33,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
 }) => {
   const levelMeta = getLevelMeta(selectedLevel);
   const units = getUnitsByLevel(selectedLevel);
+  const campaignNodes = React.useMemo(() => buildCampaignNodes(progress), [progress]);
   const levelExamAttempt = progress.examAttempts
     .filter((a) => a.examId === `exam-${selectedLevel.toLowerCase()}`)
     .sort((a, b) => b.scorePercent - a.scorePercent)[0];
@@ -164,6 +168,9 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
       <section className="space-y-4">
         {units.map((unit) => {
           const pct = computeUnitCompletion(unit, progress);
+          const node = campaignNodes.find((n) => n.id === unit.id);
+          const isLocked = node?.status === 'locked';
+          const stars = node?.stars ?? 0;
           const quizScore = progress.unitQuizScores[unit.id];
           const readDone = progress.completedReadingIds.includes(unit.reading.id);
           const writeDone = progress.completedWritingUnitIds.includes(unit.id);
@@ -171,17 +178,33 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
           return (
             <article
               key={unit.id}
-              className="rounded-xl border border-[#DFD9CB] bg-white p-5 transition-colors hover:border-[#0F3D2E] md:p-6"
+              className={`rounded-xl border p-5 transition-colors md:p-6 ${
+                isLocked
+                  ? 'border-dashed border-[#D3CCBE] bg-[#F4F1E8]/70 opacity-80'
+                  : 'border-[#DFD9CB] bg-white hover:border-[#0F3D2E]'
+              }`}
             >
               <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className="rounded px-2 py-0.5 font-mono text-xs font-bold text-white"
-                      style={{ backgroundColor: levelMeta.color }}
+                      style={{ backgroundColor: isLocked ? '#8A948F' : levelMeta.color }}
                     >
                       {unit.code}
                     </span>
+                    <div className="flex items-center gap-0.5">
+                      {[1, 2, 3].map((st) => (
+                        <Star
+                          key={st}
+                          className={`h-3.5 w-3.5 ${
+                            stars >= st
+                              ? 'fill-[#D9821E] text-[#D9821E]'
+                              : 'text-[#D3CCBE]'
+                          }`}
+                        />
+                      ))}
+                    </div>
                     <span className="inline-flex items-center gap-1 font-mono text-xs text-[#697871]">
                       <Clock className="h-3.5 w-3.5" />
                       ±{unit.estimatedMinutes} mnt
@@ -265,14 +288,21 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onOpenUnit(unit.id)}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F3D2E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#17523F] lg:w-full"
-                  >
-                    <span>{pct > 0 ? 'Lanjutkan' : 'Pelajari Unit'}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
+                  {isLocked ? (
+                    <div className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-[#B8B09E] bg-[#FAF9F5] px-4 py-2.5 text-xs font-semibold text-[#697871] lg:w-full">
+                      <Lock className="h-3.5 w-3.5" />
+                      <span>Terkunci</span>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onOpenUnit(unit.id)}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F3D2E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#17523F] lg:w-full"
+                    >
+                      <span>{pct > 0 ? 'Lanjutkan' : 'Pelajari Unit'}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  )}
                 </div>
               </div>
             </article>

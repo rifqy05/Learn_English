@@ -177,6 +177,13 @@ export interface MistakeRecord {
   lastMissedDate: string;
 }
 
+export interface ResumeCheckpoint {
+  route: string;
+  unitId?: string;
+  unitTab?: 'grammar' | 'vocab' | 'reading' | 'speaking' | 'writing' | 'quiz';
+  updatedAt: string;
+}
+
 export interface UserProgress {
   checkedCanDoIds: string[];
   completedReadingIds: string[];
@@ -191,6 +198,10 @@ export interface UserProgress {
   mistakeBank: MistakeRecord[];
   completedPlanDays: number[];
   completedRoleplayIds: string[];
+  claimedDailyQuestIds: Record<string, string[]>;
+  lastResumeCheckpoint?: ResumeCheckpoint;
+  sandboxUnlockAll: boolean;
+  sfxEnabled: boolean;
   beginnerMode: boolean;
   dailyActivityLog: Record<string, number>; // YYYY-MM-DD -> minutes studied
   dailyGoalMinutes: number;

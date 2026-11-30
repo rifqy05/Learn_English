@@ -6,12 +6,14 @@ import {
   Bot,
   Clock,
   Compass,
+  Crown,
   Database,
   Download,
   Flame,
   GraduationCap,
   Layers,
   Library,
+  Map,
   Menu,
   MessageCircle,
   Pause,
@@ -22,12 +24,15 @@ import {
   Trophy,
   Upload,
   Volume2,
+  VolumeX,
   X,
   Zap,
 } from 'lucide-react';
 import type { AudioSettings, UserProgress } from '../types/curriculum';
+import { computePlayerRank } from '../utils/gameEngine';
 
 export type ActiveRoute =
+  | 'quest-map'
   | 'dashboard'
   | 'zero-start'
   | 'roleplay'
@@ -53,6 +58,7 @@ interface SidebarNavProps {
   onInstallPwa: () => void;
   timerRunning: boolean;
   onToggleTimer: () => void;
+  onToggleSfx: () => void;
   onToggleBeginnerMode: () => void;
   onUpdateAudio: (audio: AudioSettings) => void;
   onExportBackup: () => void;
@@ -71,6 +77,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   onInstallPwa,
   timerRunning,
   onToggleTimer,
+  onToggleSfx,
   onToggleBeginnerMode,
   onUpdateAudio,
   onExportBackup,
@@ -79,6 +86,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
   onToggleMobile,
 }) => {
   const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const rank = React.useMemo(() => computePlayerRank(progress.xp), [progress.xp]);
 
   const allNavItems: {
     id: ActiveRoute;
@@ -89,9 +97,17 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
     beginnerCore?: boolean;
   }[] = [
     {
+      id: 'quest-map',
+      label: 'Peta Petualangan',
+      desc: 'Stage, Bintang & Boss CEFR',
+      icon: Map,
+      badge: `Lv.${rank.level}`,
+      beginnerCore: true,
+    },
+    {
       id: 'dashboard',
-      label: 'Beranda Belajar',
-      desc: 'Ringkasan & target harian',
+      label: 'Beranda Ringkasan',
+      desc: 'Statistik & target harian',
       icon: Compass,
       beginnerCore: true,
     },
@@ -271,26 +287,40 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
         </div>
       </div>
 
-      {/* Telemetry + Live Study Timer */}
+      {/* Telemetry + RPG Rank + Live Study Timer */}
       <div className="space-y-2 border-b border-[#1D5442] px-4 py-2.5">
-        <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-lg bg-[#0A2B20] px-3 py-1.5">
-            <div className="flex items-center gap-1.5 text-[10px] text-[#A9C5B9]">
-              <Flame className="h-3 w-3 text-[#E5924E]" />
-              <span>Streak</span>
-            </div>
-            <div className="font-mono text-sm font-semibold tabular-nums text-[#FAF8F2]">
-              {progress.streakDays} hari
-            </div>
+        <div className="rounded-lg bg-[#0A2B20] px-3 py-2">
+          <div className="flex items-center justify-between gap-2 text-[11px]">
+            <span className="inline-flex items-center gap-1 font-semibold text-[#F4B47B]">
+              <Crown className="h-3.5 w-3.5" />
+              Lv. {rank.level} · {rank.titleId}
+            </span>
+            <button
+              type="button"
+              onClick={onToggleSfx}
+              aria-label={progress.sfxEnabled ? 'Matikan efek suara game' : 'Aktifkan efek suara game'}
+              title={progress.sfxEnabled ? 'Efek suara game ON' : 'Efek suara game OFF'}
+              className="rounded bg-[#17523F] p-1 text-[#C8DDD4] hover:text-white"
+            >
+              {progress.sfxEnabled ? (
+                <Volume2 className="h-3 w-3 text-[#7CCBA5]" />
+              ) : (
+                <VolumeX className="h-3 w-3 text-[#A9C5B9]" />
+              )}
+            </button>
           </div>
-          <div className="rounded-lg bg-[#0A2B20] px-3 py-1.5">
-            <div className="flex items-center gap-1.5 text-[10px] text-[#A9C5B9]">
-              <Award className="h-3 w-3 text-[#7CCBA5]" />
-              <span>Total XP</span>
-            </div>
-            <div className="font-mono text-sm font-semibold tabular-nums text-[#FAF8F2]">
-              {progress.xp}
-            </div>
+          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#17523F]">
+            <div
+              className="h-full rounded-full bg-[#E5924E] transition-all"
+              style={{ width: `${Math.max(4, rank.progressPercent)}%` }}
+            />
+          </div>
+          <div className="mt-1 flex items-center justify-between font-mono text-[10px] tabular-nums text-[#A9C5B9]">
+            <span className="inline-flex items-center gap-1">
+              <Flame className="h-3 w-3 text-[#E5924E]" />
+              {progress.streakDays}h streak
+            </span>
+            <span>{progress.xp} XP</span>
           </div>
         </div>
 
