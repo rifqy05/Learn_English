@@ -1,0 +1,19 @@
+{
+  "name": "VerbaPath — Studio Bahasa Inggris Pre-A1 ke C2",
+  "short_name": "VerbaPath",
+  "description": "Kurikulum Bahasa Inggris mandiri lengkap dari nol mutlak (Pre-A1) hingga C2, NGSL 3.764 kata, Roleplay, IELTS/TOEFL & Tutor AI.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5EF",
+  "theme_color": "#0F3D2E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

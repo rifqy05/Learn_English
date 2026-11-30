@@ -1,0 +1,353 @@
+// Curated offline core EN -> ID dictionary (high-frequency beginner & NGSL Band 1 essentials)
+// Plus live MyMemory EN->ID translation with localStorage caching so beginners never get stuck on English-only definitions.
+
+const CORE_EN_ID: Record<string, string> = {
+  the: 'itu / sang (artikel penunjuk spesifik)',
+  be: 'adalah / berada (am, is, are, was, were)',
+  and: 'dan',
+  of: 'dari / milik',
+  to: 'ke / untuk',
+  a: 'sebuah / seorang',
+  an: 'sebuah / seorang (sebelum bunyi vokal)',
+  in: 'di dalam / pada (bulan/tahun/kota)',
+  have: 'memiliki / mempunyai',
+  it: 'itu / benda itu',
+  you: 'kamu / Anda / kalian',
+  he: 'dia (laki-laki)',
+  she: 'dia (perempuan)',
+  they: 'mereka',
+  we: 'kami / kita',
+  for: 'untuk / selama',
+  not: 'tidak / bukan',
+  that: 'itu / bahwa',
+  this: 'ini',
+  on: 'di atas / pada (hari/tanggal)',
+  with: 'dengan',
+  do: 'melakukan / mengerjakan',
+  as: 'sebagai / seperti / ketika',
+  at: 'di (titik lokasi/jam tepat)',
+  but: 'tetapi / namun',
+  from: 'dari',
+  by: 'oleh / sebelum / dengan cara',
+  will: 'akan',
+  or: 'atau',
+  say: 'mengatakan / bilang',
+  go: 'pergi',
+  so: 'jadi / sangat',
+  all: 'semua / seluruh',
+  if: 'jika / kalau',
+  one: 'satu',
+  would: 'akan (lebih sopan/pengandaian)',
+  about: 'tentang / kira-kira',
+  can: 'bisa / dapat',
+  which: 'yang mana / yang (benda)',
+  there: 'di sana / ada (there is/are)',
+  know: 'tahu / mengenal',
+  more: 'lebih / lagi',
+  get: 'mendapatkan / menjadi',
+  who: 'siapa / yang (orang)',
+  like: 'suka / seperti',
+  when: 'kapan / ketika',
+  think: 'berpikir / menurut saya',
+  make: 'membuat',
+  time: 'waktu / kali',
+  see: 'melihat / paham',
+  what: 'apa',
+  up: 'ke atas / naik',
+  some: 'beberapa / sedikit',
+  other: 'lain / lainnya',
+  out: 'keluar / di luar',
+  good: 'baik / bagus',
+  people: 'orang-orang / masyarakat',
+  year: 'tahun',
+  take: 'mengambil / butuh waktu',
+  no: 'tidak / tidak ada',
+  well: 'dengan baik / sehat',
+  because: 'karena',
+  very: 'sangat',
+  just: 'hanya / baru saja',
+  come: 'datang',
+  could: 'bisa (sopan / bentuk lampau can)',
+  work: 'bekerja / pekerjaan',
+  use: 'menggunakan / memakai',
+  than: 'daripada',
+  now: 'sekarang',
+  then: 'kemudian / lalu',
+  also: 'juga',
+  into: 'ke dalam',
+  only: 'hanya / satu-satunya',
+  look: 'melihat / tampak',
+  want: 'ingin / mau',
+  give: 'memberi',
+  first: 'pertama',
+  new: 'baru',
+  way: 'cara / jalan',
+  find: 'menemukan',
+  over: 'di atas / selesai / lebih dari',
+  any: 'apa pun / sama sekali (kalimat negatif/tanya)',
+  after: 'setelah / sesudah',
+  day: 'hari',
+  where: 'di mana',
+  thing: 'hal / benda',
+  most: 'paling / sebagian besar',
+  should: 'sebaiknya / seharusnya',
+  need: 'butuh / memerlukan',
+  much: 'banyak (benda tak terhitung)',
+  right: 'benar / kanan / langsung',
+  how: 'bagaimana / berapa',
+  back: 'kembali / belakang',
+  mean: 'berarti / bermaksud',
+  even: 'bahkan',
+  may: 'boleh / mungkin',
+  here: 'di sini',
+  many: 'banyak (benda bisa dihitung)',
+  such: 'seperti itu / semacam',
+  last: 'terakhir / lalu / bertahan',
+  child: 'anak',
+  tell: 'memberi tahu / menceritakan',
+  really: 'sungguh / benar-benar',
+  call: 'menelepon / memanggil',
+  before: 'sebelum',
+  company: 'perusahaan',
+  through: 'melalui / melewati',
+  down: 'ke bawah / turun',
+  show: 'menunjukkan / pertunjukan',
+  life: 'kehidupan / hidup',
+  man: 'pria / laki-laki',
+  woman: 'wanita / perempuan',
+  change: 'mengubah / perubahan / uang kembalian',
+  place: 'tempat',
+  long: 'panjang / lama',
+  between: 'di antara (dua hal)',
+  feel: 'merasa',
+  too: 'terlalu / juga',
+  still: 'masih / tetap tenang',
+  problem: 'masalah',
+  write: 'menulis',
+  same: 'sama',
+  lot: 'banyak (a lot of)',
+  great: 'hebat / luar biasa / besar',
+  try: 'mencoba',
+  leave: 'berangkat / meninggalkan',
+  number: 'angka / nomor',
+  both: 'keduanya',
+  own: 'sendiri / memiliki',
+  part: 'bagian',
+  point: 'poin / titik / menunjuk',
+  little: 'sedikit / kecil',
+  help: 'membantu / bantuan',
+  ask: 'bertanya / meminta',
+  meet: 'bertemu',
+  start: 'mulai',
+  talk: 'berbicara / mengobrol',
+  something: 'sesuatu',
+  put: 'meletakkan / menaruh',
+  another: 'yang lain (satu lagi)',
+  become: 'menjadi',
+  interest: 'minat / ketertarikan / bunga bank',
+  country: 'negara',
+  old: 'tua / lama',
+  each: 'masing-masing / setiap',
+  school: 'sekolah',
+  late: 'terlambat / larut',
+  high: 'tinggi',
+  different: 'berbeda',
+  next: 'berikutnya / sebelah',
+  end: 'akhir / berakhir',
+  live: 'tinggal / hidup',
+  why: 'mengapa / kenapa',
+  while: 'sementara / sambil',
+  world: 'dunia',
+  week: 'minggu / pekan',
+  play: 'bermain / memutar',
+  might: 'mungkin',
+  must: 'harus / pasti',
+  home: 'rumah / pulang',
+  never: 'tidak pernah',
+  include: 'termasuk / menyertakan',
+  course: 'kursus / tentu saja (of course)',
+  house: 'rumah (bangunan)',
+  report: 'laporan / melaporkan',
+  group: 'kelompok / grup',
+  case: 'kasus / kotak / jika (in case)',
+  around: 'sekitar / mengelilingi',
+  book: 'buku / memesan (tiket/hotel)',
+  family: 'keluarga',
+  seem: 'tampaknya / kelihatannya',
+  let: 'membiarkan / ayo (let’s)',
+  again: 'lagi',
+  kind: 'jenis / ramah & baik hati',
+  keep: 'menjaga / menyimpan / terus melakukan',
+  hear: 'mendengar',
+  system: 'sistem',
+  every: 'setiap',
+  question: 'pertanyaan',
+  during: 'selama',
+  always: 'selalu',
+  big: 'besar',
+  small: 'kecil',
+  study: 'belajar / penelitian',
+  follow: 'mengikuti',
+  begin: 'memulai',
+  important: 'penting',
+  since: 'sejak / karena',
+  run: 'berlari / menjalankan',
+  under: 'di bawah',
+  turn: 'berbelok / giliran / menyalakan',
+  few: 'sedikit / beberapa (bisa dihitung)',
+  bring: 'membawa',
+  early: 'awal / lebih pagi',
+  hand: 'tangan',
+  state: 'keadaan / negara bagian / menyatakan',
+  move: 'bergerak / pindah',
+  money: 'uang',
+  fact: 'fakta',
+  however: 'namun / akan tetapi',
+  area: 'wilayah / area',
+  provide: 'menyediakan',
+  name: 'nama',
+  read: 'membaca',
+  friend: 'teman',
+  month: 'bulan',
+  large: 'besar / luas',
+  business: 'bisnis / usaha',
+  without: 'tanpa',
+  information: 'informasi',
+  open: 'buka / membuka',
+  order: 'memesan / urutan / pesanan',
+  government: 'pemerintah',
+  word: 'kata',
+  issue: 'masalah / isu / menerbitkan',
+  market: 'pasar',
+  pay: 'membayar',
+  build: 'membangun',
+  hold: 'memegang / mengadakan',
+  service: 'layanan / pelayanan',
+  against: 'melawan / bertentangan dengan',
+  believe: 'percaya',
+  second: 'kedua / detik',
+  though: 'meskipun',
+  yes: 'ya',
+  love: 'cinta / sangat suka',
+  increase: 'meningkat / kenaikan',
+  job: 'pekerjaan',
+  plan: 'rencana / merencanakan',
+  result: 'hasil',
+  away: 'jauh / pergi',
+  example: 'contoh',
+  happen: 'terjadi',
+  offer: 'menawarkan / tawaran',
+  young: 'muda',
+  close: 'dekat / menutup',
+  program: 'program / acara',
+  lead: 'memimpin',
+  buy: 'membeli',
+  understand: 'memahami / mengerti',
+  thank: 'berterima kasih',
+  far: 'jauh',
+  today: 'hari ini',
+  tomorrow: 'besok',
+  yesterday: 'kemarin',
+  hour: 'jam (60 menit)',
+  minute: 'menit',
+  student: 'pelajar / mahasiswa',
+  teacher: 'guru / pengajar',
+  water: 'air',
+  food: 'makanan',
+  coffee: 'kopi',
+  tea: 'teh',
+  rice: 'nasi / beras',
+  morning: 'pagi',
+  afternoon: 'siang / sore',
+  evening: 'sore menjelang malam',
+  night: 'malam',
+  happy: 'senang / bahagia',
+  sad: 'sedih',
+  hungry: 'lapar',
+  thirsty: 'haus',
+  hot: 'panas / pedas',
+  cold: 'dingin',
+  cheap: 'murah',
+  expensive: 'mahal',
+  easy: 'mudah',
+  difficult: 'sulit',
+  fast: 'cepat',
+  slow: 'pelan / lambat',
+  weather: 'cuaca',
+  rain: 'hujan',
+  necessary: 'perlu / dibutuhkan',
+  available: 'tersedia',
+  ready: 'siap',
+  sorry: 'maaf',
+  please: 'tolong / silakan',
+  excuse: 'permisi / alasan',
+  welcome: 'selamat datang / sama-sama',
+  understandable: 'dapat dipahami',
+  resilient: 'tangguh / cepat bangkit',
+  scrutinize: 'menelaah dengan sangat teliti',
+  ubiquitous: 'ada di mana-mana',
+};
+
+const CACHE_KEY = 'verbapath_en_id_cache_v1';
+
+function loadCache(): Record<string, string> {
+  if (typeof window === 'undefined') return {};
+  try {
+    return JSON.parse(window.localStorage.getItem(CACHE_KEY) || '{}') as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
+function saveCache(map: Record<string, string>) {
+  if (typeof window === 'undefined') return;
+  try {
+    const keys = Object.keys(map);
+    if (keys.length > 600) {
+      // keep newest 450 entries
+      const trimmed: Record<string, string> = {};
+      for (const k of keys.slice(-450)) trimmed[k] = map[k];
+      window.localStorage.setItem(CACHE_KEY, JSON.stringify(trimmed));
+      return;
+    }
+    window.localStorage.setItem(CACHE_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage limits
+  }
+}
+
+export function getInstantIndonesianMeaning(rawWord: string): string | null {
+  const clean = rawWord.toLowerCase().replace(/[^a-z'-]/g, '');
+  if (!clean) return null;
+  if (CORE_EN_ID[clean]) return CORE_EN_ID[clean];
+  const cache = loadCache();
+  if (cache[clean]) return cache[clean];
+  return null;
+}
+
+export async function fetchIndonesianTranslation(rawWord: string): Promise<string | null> {
+  const clean = rawWord.toLowerCase().replace(/[^a-z'-]/g, '');
+  if (!clean || clean.length < 2) return null;
+
+  const instant = getInstantIndonesianMeaning(clean);
+  if (instant) return instant;
+
+  try {
+    const res = await fetch(
+      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|id`
+    );
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      responseData?: { translatedText?: string };
+    };
+    const translated = data?.responseData?.translatedText?.trim();
+    if (!translated || translated.toLowerCase() === clean) return null;
+
+    const cache = loadCache();
+    cache[clean] = translated;
+    saveCache(cache);
+    return translated;
+  } catch {
+    return null;
+  }
+}

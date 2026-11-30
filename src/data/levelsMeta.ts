@@ -1,0 +1,200 @@
+import type { LevelMeta } from '../types/curriculum';
+
+export const LEVELS_META: LevelMeta[] = [
+  {
+    id: 'Pre-A1',
+    order: 0,
+    title: 'Absolute Zero & Phonics',
+    indonesianTitle: 'Fondasi Nol & Pelafalan',
+    irodoriParallel: 'Setara pengenalan Hiragana/Katakana + Survival sebelum Irodori Starter',
+    vocabTarget: '0 – 300 kata inti (NGSL Band 1)',
+    studyHoursEstimate: '20 – 30 jam',
+    color: '#2E6F73',
+    softBg: '#E6F2F3',
+    summary:
+      'Dirancang untuk pemula mutlak. Fokus membedah 44 bunyi bahasa Inggris yang sering menjebak lidah Indonesia, ejaan alfabet, kata ganti, "to be", benda sekitar, angka, dan frase bertahan hidup.',
+    canDoHeadline: 'Mengeja nama, membaca bunyi kata dasar dengan benar, menyapa, dan memperkenalkan diri.',
+    recommendedResources: [
+      {
+        name: 'VOA Learning English — Let’s Learn English Level 1',
+        role: 'Dialog video/audio pelan (Special English) + transkrip gratis',
+        url: 'https://learningenglish.voanews.com/z/4729',
+        howToUse: 'Tonton 1 episode/hari, ulangi dialognya dengan shadowing bersama transkrip.',
+      },
+      {
+        name: 'British Council — Sounds Right / Phonemic Chart',
+        role: 'Standar pelafalan IPA (International Phonetic Alphabet)',
+        url: 'https://learnenglish.britishcouncil.org/skills/speaking',
+        howToUse: 'Cocokkan bunyi vokal pendek/panjang (/ɪ/ vs /iː/) serta konsonan /θ/ dan /ð/.',
+      },
+    ],
+  },
+  {
+    id: 'A1',
+    order: 1,
+    title: 'Breakthrough Elementary',
+    indonesianTitle: 'Pemula Dasar (Kehidupan Harian)',
+    irodoriParallel: 'Setara Irodori Starter (A1) — Can-Do interaksi keseharian',
+    vocabTarget: '300 – 800 kata (NGSL 1–800 / Oxford 3000 A1)',
+    studyHoursEstimate: '60 – 80 jam',
+    color: '#2D7A4D',
+    softBg: '#E6F4EC',
+    summary:
+      'Membangun refleks kalimat sehari-hari: rutinitas (Simple Present), memesan makanan, berbelanja, countable/uncountable nouns, mendeskripsikan keluarga & lokasi (Present Continuous + in/on/at).',
+    canDoHeadline: 'Memahami dan menyusun kalimat harian tentang rutinitas, makanan, harga, keluarga, dan arah jalan.',
+    recommendedResources: [
+      {
+        name: 'British Council LearnEnglish — A1 Reading & Listening',
+        role: 'Pengganti paling persis struktur Can-Do Irodori untuk bahasa Inggris',
+        url: 'https://learnenglish.britishcouncil.org/skills/reading/a1-reading',
+        howToUse: 'Kerjakan 1 bacaan dan 1 audio A1 setiap 2 hari beserta kuis interaktifnya.',
+      },
+      {
+        name: 'ELLLO.org — Beginner Level 1 & 2',
+        role: 'Perpustakaan 3.000+ audio percakapan nyata + transkrip + kuis gratis',
+        url: 'https://www.elllo.org/english/Levels/Level1.htm',
+        howToUse: 'Dengarkan tanpa teks dahulu, lalu baca transkrip dan catat kata baru ke SRS.',
+      },
+    ],
+  },
+  {
+    id: 'A2',
+    order: 2,
+    title: 'Waystage Pre-Intermediate',
+    indonesianTitle: 'Dasar Praktis (Lampau, Rencana & Pengalaman)',
+    irodoriParallel: 'Setara Irodori Elementary 1 & 2 (A2) — Komunikasi mandiri dasar',
+    vocabTarget: '800 – 1.500 kata (NGSL 800–1.500 / Oxford 3000 A2)',
+    studyHoursEstimate: '80 – 100 jam',
+    color: '#5C7C29',
+    softBg: '#EEF4E3',
+    summary:
+      'Melompat dari "sekarang" ke seluruh garis waktu: bercerita masa lalu (Simple Past & Irregular Verbs), merancang masa depan (going to / will), modals saran & kewajiban, perbandingan, dan Present Perfect.',
+    canDoHeadline: 'Menceritakan pengalaman masa lalu, menyusun rencana, membandingkan pilihan, dan bertransaksi secara mandiri.',
+    recommendedResources: [
+      {
+        name: 'Test-English.com — A2 Complete Course',
+        role: 'Latihan grammar, reading, listening, dan use of English paling sistematis',
+        url: 'https://test-english.com/grammar-points/a2/',
+        howToUse: 'Gunakan sebagai bank soal tambahan setelah menyelesaikan tiap unit A2 di VerbaPath.',
+      },
+      {
+        name: 'USA Learns — 1st & 2nd English Course',
+        role: 'Kurikulum resmi gratis didanai US Dept. of Education untuk life skills',
+        url: 'https://www.usalearns.org/',
+        howToUse: 'Sangat kuat untuk melatih aksen Amerika dan percakapan dunia kerja dasar.',
+      },
+    ],
+  },
+  {
+    id: 'B1',
+    order: 3,
+    title: 'Threshold Intermediate',
+    indonesianTitle: 'Menengah (Mandiri & Dunia Kerja)',
+    irodoriParallel: 'Melampaui Irodori — setara JLPT N3 / mulai mandiri total tanpa kamus di situasi umum',
+    vocabTarget: '1.500 – 2.800 kata (Tuntas NGSL 100% = 92% teks umum!)',
+    studyHoursEstimate: '120 – 150 jam',
+    color: '#B87414',
+    softBg: '#FBF2E1',
+    summary:
+      'Titik balik kemandirian berbahasa: merangkai cerita kompleks (Past Continuous & Past Perfect), pengandaian (Conditionals 0–2), Relative Clauses, Passive Voice, Reported Speech, dan email kerja.',
+    canDoHeadline: 'Berbicara spontan tentang kerja, studi, dan opini; membaca artikel berita umum dan menulis email profesional.',
+    recommendedResources: [
+      {
+        name: 'BBC Learning English — Intermediate & 6 Minute English',
+        role: 'Audio jurnalistik autentik 6 menit dengan kosakata kunci & PDF transkrip',
+        url: 'https://www.bbc.co.uk/learningenglish/english/features/6-minute-english',
+        howToUse: 'Dengarkan 1 episode saat perjalanan/santai, lalu ringkas isinya dalam 3 kalimat.',
+      },
+      {
+        name: 'NGSL Project (New General Service List)',
+        role: 'Daftar 2.800 kata open-source berbasis korpus yang mencakup 92% teks umum Inggris',
+        url: 'https://www.newgeneralservicelist.com/',
+        howToUse: 'Pastikan seluruh 2.800 kata inti NGSL masuk ke memori jangka panjang lewat SRS.',
+      },
+    ],
+  },
+  {
+    id: 'B2',
+    order: 4,
+    title: 'Vantage Upper-Intermediate',
+    indonesianTitle: 'Menengah Atas (Diskusi Kritis & Profesional)',
+    irodoriParallel: 'Setara JLPT N2 / IELTS 6.0–6.5 — Siap kerja global & kuliah internasional',
+    vocabTarget: '2.800 – 4.500 kata (NGSL + NAWL Academic + Oxford 5000)',
+    studyHoursEstimate: '150 – 180 jam',
+    color: '#B84A24',
+    softBg: '#FAECE6',
+    summary:
+      'Menguasai kelancaran profesional: Perfect Continuous & Future Perfect, Mixed Conditionals, Modals of Deduction (must have been), struktur argumen akademik, dan strategi membaca cepat IELTS/TOEFL.',
+    canDoHeadline: 'Berdebat secara terstruktur, memahami film/podcast tanpa subtitle, dan menulis esai analitis yang rapi.',
+    recommendedResources: [
+      {
+        name: 'British Council LearnEnglish — B2 Reading, Writing & Podcasts',
+        role: 'Materi terkurasi B2 mencakup bisnis, budaya, dan wacana akademik',
+        url: 'https://learnenglish.britishcouncil.org/skills/reading/b2-reading',
+        howToUse: 'Latih skimming & scanning teks B2 dengan target waktu maksimal 8 menit per bacaan.',
+      },
+      {
+        name: 'Cambridge English Profile — Grammar & Vocabulary Profile',
+        role: 'Referensi akademik resmi pemetaan grammar & kosakata CEFR oleh Cambridge',
+        url: 'https://www.englishprofile.org/',
+        howToUse: 'Cek perbedaan penggunaan kata yang sama dari makna A2 menuju nuansa B2/C1.',
+      },
+    ],
+  },
+  {
+    id: 'C1',
+    order: 5,
+    title: 'Effective Operational Proficiency',
+    indonesianTitle: 'Mahir (Nuansa, Presisi & Persuasif)',
+    irodoriParallel: 'Setara JLPT N1 / IELTS 7.0–8.0 — Fasih dalam rapat eksekutif & riset ilmiah',
+    vocabTarget: '4.500 – 8.000 kata (Oxford 5000 C1 + Collocations & Idioms)',
+    studyHoursEstimate: '200+ jam',
+    color: '#7A2E52',
+    softBg: '#F6E8EF',
+    summary:
+      'Menghilangkan kesan "bahasa Inggris terjemahan": inversi penekanan (Never have I...), Cleft Sentences, Participle Clauses, Subjunctive formal, kolokasi alami penutur asli, dan komunikasi eksekutif.',
+    canDoHeadline: 'Mengekspresikan ide rumit dengan tepat, fleksibel, dan meyakinkan tanpa berhenti mencari kata.',
+    recommendedResources: [
+      {
+        name: 'BBC Learning English — Towards Advanced & The English We Speak',
+        role: 'Bedah struktur lanjutan C1 serta idiom/slang aktual yang dipakai penutur asli',
+        url: 'https://www.bbc.co.uk/learningenglish/english/course/towards-advanced',
+        howToUse: 'Catat kolokasi (verb + noun) bukan kata tunggal, lalu terapkan di Lab Menulis.',
+      },
+      {
+        name: 'The Guardian / Aeon Essays (Authentic Reading)',
+        role: 'Bacaan editorial panjang berkualitas tinggi untuk melatih ketahanan baca C1',
+        url: 'https://aeon.co/',
+        howToUse: 'Baca 1 esai per minggu; sorot kalimat pembuka argumen dan teknik hedging penulis.',
+      },
+    ],
+  },
+  {
+    id: 'C2',
+    order: 6,
+    title: 'Mastery & Near-Native Rhetoric',
+    indonesianTitle: 'Penguasaan Penuh (Retorika & Sintesis)',
+    irodoriParallel: 'Tingkat puncak CEFR / IELTS 8.5–9.0 / Cambridge C2 Proficiency (CPE)',
+    vocabTarget: '8.000 – 15.000+ kata aktif & pasif (Idiomatik, Sastra, Ilmiah)',
+    studyHoursEstimate: '250+ jam imersi aktif',
+    color: '#1E3A5F',
+    softBg: '#E7EEF6',
+    summary:
+      'Level penguasaan total: membaca makna tersirat (ironi, understatement, bias retoris), perpindahan register mulus, struktur sastra langka, sintesis teks ilmiah, dan produksi argumen kelas dunia.',
+    canDoHeadline: 'Memahami hampir semua hal yang didengar atau dibaca serta merangkum argumen kompleks secara koheren dan bernuansa.',
+    recommendedResources: [
+      {
+        name: 'Cambridge C2 Proficiency (CPE) Free Sample Papers',
+        role: 'Standar ujian tertinggi bahasa Inggris di dunia dari University of Cambridge',
+        url: 'https://www.cambridgeenglish.org/exams-and-tests/proficiency/preparation/',
+        howToUse: 'Kerjakan bagian Reading & Use of English secara berkala untuk menguji ketajaman kolokasi C2.',
+      },
+      {
+        name: 'Project Syndicate & MIT Technology Review',
+        role: 'Analisis ekonomi, kebijakan publik, dan teknologi berstandar internasional',
+        url: 'https://www.project-syndicate.org/',
+        howToUse: 'Latih sintesis dua sudut pandang berbeda dalam satu esai ringkas 250 kata.',
+      },
+    ],
+  },
+];
