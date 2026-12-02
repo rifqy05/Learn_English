@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Award,
   BookOpen,
+  BookOpenCheck,
   Bot,
   Clock,
   Compass,
@@ -10,6 +11,7 @@ import {
   Database,
   Download,
   Flame,
+  Gamepad2,
   GraduationCap,
   Layers,
   Library,
@@ -29,12 +31,16 @@ import {
   Zap,
 } from 'lucide-react';
 import type { AudioSettings, UserProgress } from '../types/curriculum';
+import { ALL_UNITS } from '../data';
+import { ALL_BEGINNER_VOCAB } from '../data/beginnerVocabPacks';
 import { computePlayerRank } from '../utils/gameEngine';
 
 export type ActiveRoute =
   | 'quest-map'
   | 'dashboard'
   | 'zero-start'
+  | 'beginner-vocab'
+  | 'beginner-arcade'
   | 'roleplay'
   | 'curriculum'
   | 'unit'
@@ -114,9 +120,28 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
     {
       id: 'zero-start',
       label: 'Mulai dari Nol (30 Hari)',
-      desc: 'A–Z, Jam, 100 Frasa, Lego SVO',
+      desc: 'A–Z, Jam, 30 Pola & 100 Frasa',
       icon: Sprout,
       badge: `${progress.completedPlanDays?.length || 0}/30`,
+      beginnerCore: true,
+    },
+    {
+      id: 'beginner-vocab',
+      label: '500+ Kosakata Dasar',
+      desc: '14 tema harian + kuis suara',
+      icon: BookOpenCheck,
+      badge: `${progress.masteredBeginnerWords?.length || 0}/${ALL_BEGINNER_VOCAB.length}`,
+      beginnerCore: true,
+    },
+    {
+      id: 'beginner-arcade',
+      label: 'Arena Latihan Game',
+      desc: 'Susun kata, pola & dikte kilat',
+      icon: Gamepad2,
+      badge:
+        (progress.arcadeRoundsCompleted || 0) > 0
+          ? `${progress.arcadeRoundsCompleted}x`
+          : undefined,
       beginnerCore: true,
     },
     {
@@ -133,7 +158,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
     {
       id: 'curriculum',
       label: 'Kurikulum Pre-A1 → C2',
-      desc: '21 unit Can-Do lengkap',
+      desc: `${ALL_UNITS.length} unit Can-Do lengkap`,
       icon: BookOpen,
       beginnerCore: true,
     },

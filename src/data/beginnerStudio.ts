@@ -36,7 +36,7 @@ export interface DayPlanStep {
   actionLabel: string;
   targetRoute: ActiveRoute;
   targetUnitId?: string;
-  targetZeroTab?: 'plan30' | 'alphabet' | 'numbers' | 'phrases' | 'svo';
+  targetZeroTab?: 'plan30' | 'alphabet' | 'numbers' | 'phrases' | 'patterns' | 'svo';
 }
 
 export const ALPHABET_BOARD: AlphabetEntry[] = [

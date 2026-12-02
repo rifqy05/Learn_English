@@ -365,6 +365,11 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
                           <span className="font-mono text-xs text-[#C8641E]">
                             {item.ipa}
                           </span>
+                          {item.readHint && (
+                            <span className="rounded bg-[#FAEDE2] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#8F3F0C]">
+                              Baca: {item.readHint}
+                            </span>
+                          )}
                         </div>
                         <div className="mt-0.5 flex items-center gap-2">
                           <span className="rounded bg-[#EFECE3] px-1.5 py-0.5 font-mono text-[10px] text-[#4B5A53]">
@@ -383,9 +388,21 @@ export const UnitWorkspace: React.FC<UnitWorkspaceProps> = ({
                           type="button"
                           onClick={() => speakText(item.word, progress.audio)}
                           aria-label={`Putar kata ${item.word}`}
+                          title="Dengar kecepatan normal"
                           className="rounded-lg bg-[#0F3D2E] p-2 text-white hover:bg-[#17523F]"
                         >
                           <Volume2 className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            speakText(item.word, { ...progress.audio, rate: 0.68 })
+                          }
+                          aria-label={`Putar pelan kata ${item.word}`}
+                          title="Putar pelan (0.7x)"
+                          className="rounded-lg border border-[#DFD9CB] bg-[#FAF9F5] px-2 py-2 font-mono text-[11px] font-bold text-[#8F3F0C] hover:border-[#C8641E]"
+                        >
+                          0.7x
                         </button>
                         <button
                           type="button"

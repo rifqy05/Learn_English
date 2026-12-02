@@ -40,6 +40,7 @@ export interface VocabItem {
   id: string;
   word: string;
   ipa: string;
+  readHint?: string;
   pos: string;
   meaningId: string;
   exampleEn: string;
@@ -52,6 +53,7 @@ export interface VocabItem {
 export interface ReadingSentence {
   en: string;
   id: string;
+  readHint?: string;
   speaker?: string;
 }
 
@@ -198,6 +200,9 @@ export interface UserProgress {
   mistakeBank: MistakeRecord[];
   completedPlanDays: number[];
   completedRoleplayIds: string[];
+  masteredBeginnerWords: string[];
+  arcadeRoundsCompleted: number;
+  arcadeBestCombo: number;
   claimedDailyQuestIds: Record<string, string[]>;
   lastResumeCheckpoint?: ResumeCheckpoint;
   sandboxUnlockAll: boolean;

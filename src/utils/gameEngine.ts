@@ -209,7 +209,7 @@ export function buildCampaignNodes(progress: UserProgress): CampaignNode[] {
       status: bossStatus,
       stars: bossStars,
       completionPercent: best?.scorePercent ?? 0,
-      unlockRequirementId: `Tuntaskan seluruh 3 unit ${meta.id} untuk menantang Boss ${meta.id}!`,
+      unlockRequirementId: `Tuntaskan seluruh ${units.length} unit ${meta.id} untuk menantang Boss ${meta.id}!`,
     });
 
     previousCleared = bossPassed || levelOrder < placementOrder;

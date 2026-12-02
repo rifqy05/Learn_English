@@ -3,6 +3,7 @@ import { FOUNDATION_UNITS } from './units-foundation';
 import { ELEMENTARY_UNITS } from './units-elementary';
 import { ADVANCED_UNITS } from './units-advanced';
 import { PLACEMENT_EXAM, LEVEL_EXAMS } from './exams';
+import { ALL_BEGINNER_VOCAB } from './beginnerVocabPacks';
 import type { CefrLevelId, LearningUnit, VocabItem } from '../types/curriculum';
 
 export { LEVELS_META, PLACEMENT_EXAM, LEVEL_EXAMS };
@@ -52,6 +53,36 @@ export function findLocalWordEntry(rawWord: string): {
       exampleEn: exactVocab.exampleEn,
       exampleId: exactVocab.exampleId,
       vocabItem: exactVocab,
+    };
+  }
+
+  // Search across all 530+ themed beginner vocab entries
+  const beginnerHit = ALL_BEGINNER_VOCAB.find(
+    (b) =>
+      b.word.toLowerCase() === clean ||
+      b.word.toLowerCase().replace(/s$|ed$|ing$/, '') === clean
+  );
+  if (beginnerHit) {
+    const asVocab: VocabItem = {
+      id: beginnerHit.id,
+      word: beginnerHit.word,
+      ipa: `/${beginnerHit.readHint}/`,
+      readHint: beginnerHit.readHint,
+      pos: beginnerHit.pos,
+      meaningId: beginnerHit.meaningId,
+      exampleEn: beginnerHit.exampleEn,
+      exampleId: beginnerHit.exampleId,
+      level: 'Pre-A1',
+      unitId: `beginner-${beginnerHit.themeId}`,
+    };
+    return {
+      word: beginnerHit.word,
+      ipa: `Baca: ${beginnerHit.readHint}`,
+      pos: beginnerHit.pos,
+      meaningId: beginnerHit.meaningId,
+      exampleEn: beginnerHit.exampleEn,
+      exampleId: beginnerHit.exampleId,
+      vocabItem: asVocab,
     };
   }
 

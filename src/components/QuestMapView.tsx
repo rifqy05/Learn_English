@@ -2,10 +2,12 @@ import React from 'react';
 import {
   ArrowRight,
   Award,
+  BookOpenCheck,
   CheckCircle2,
   Compass,
   Crown,
   Flame,
+  Gamepad2,
   Gift,
   Lock,
   Play,
@@ -33,6 +35,8 @@ interface QuestMapViewProps {
   onClaimDailyQuest: (questId: string, rewardXp: number) => void;
   onToggleSandboxMode: () => void;
   onOpenZeroStart: () => void;
+  onOpenBeginnerVocab?: () => void;
+  onOpenBeginnerArcade?: () => void;
 }
 
 const TAB_LABELS: Record<NonNullable<ResumeCheckpoint['unitTab']>, string> = {
@@ -62,6 +66,8 @@ export const QuestMapView: React.FC<QuestMapViewProps> = ({
   onClaimDailyQuest,
   onToggleSandboxMode,
   onOpenZeroStart,
+  onOpenBeginnerVocab,
+  onOpenBeginnerArcade,
 }) => {
   const nodes = React.useMemo(() => buildCampaignNodes(progress), [progress]);
   const rank = React.useMemo(() => computePlayerRank(progress.xp), [progress.xp]);
@@ -73,6 +79,8 @@ export const QuestMapView: React.FC<QuestMapViewProps> = ({
 
   const totalStars = nodes.reduce((acc, n) => acc + n.stars, 0);
   const maxStars = nodes.length * 3;
+  const unitNodesCount = nodes.filter((n) => n.kind === 'unit').length;
+  const bossNodesCount = nodes.filter((n) => n.kind === 'boss').length;
   const completedCount = nodes.filter((n) => n.status === 'completed').length;
   const nextActiveNode =
     nodes.find((n) => n.status === 'active') || nodes[nodes.length - 1];
@@ -222,6 +230,28 @@ export const QuestMapView: React.FC<QuestMapViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {onOpenBeginnerVocab && (
+              <button
+                type="button"
+                onClick={onOpenBeginnerVocab}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#DFD9CB] bg-[#FAF9F5] px-3 py-2 text-xs font-semibold text-[#0F3D2E] hover:border-[#0F3D2E]"
+              >
+                <BookOpenCheck className="h-3.5 w-3.5 text-[#C8641E]" />
+                500+ Kosakata Dasar
+              </button>
+            )}
+
+            {onOpenBeginnerArcade && (
+              <button
+                type="button"
+                onClick={onOpenBeginnerArcade}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#C8641E] bg-[#FAEDE2] px-3 py-2 text-xs font-semibold text-[#8F3F0C] hover:bg-[#F5DFCD]"
+              >
+                <Gamepad2 className="h-3.5 w-3.5" />
+                Arena Game 3 Menit
+              </button>
+            )}
+
             <button
               type="button"
               onClick={onStartPlacement}
@@ -322,10 +352,10 @@ export const QuestMapView: React.FC<QuestMapViewProps> = ({
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <h2 className="font-serif text-2xl font-semibold text-[#17211D]">
-              Peta 7 Dunia (21 Tahap + 7 Ujian Boss)
+              Peta 7 Dunia ({unitNodesCount} Tahap + {bossNodesCount} Ujian Boss)
             </h2>
             <p className="mt-0.5 text-sm text-[#4B5A53]">
-              Tuntas: <strong className="font-mono text-[#0F3D2E]">{completedCount}/28</strong> tahap · Selesaikan bacaan atau lulus kuis tiap tahap untuk membuka tahap selanjutnya.
+              Tuntas: <strong className="font-mono text-[#0F3D2E]">{completedCount}/{nodes.length}</strong> tahap · Selesaikan bacaan atau lulus kuis tiap tahap untuk membuka tahap selanjutnya.
             </p>
           </div>
         </div>
@@ -368,7 +398,7 @@ export const QuestMapView: React.FC<QuestMapViewProps> = ({
                   <div className="flex items-center gap-2 font-mono text-xs tabular-nums">
                     <span className="inline-flex items-center gap-1 rounded-md bg-[#FAF9F5] px-2.5 py-1 font-semibold text-[#8F3F0C]">
                       <Star className="h-3.5 w-3.5 fill-[#C8641E] text-[#C8641E]" />
-                      {realmStars}/12
+                      {realmStars}/{realmNodes.length * 3}
                     </span>
                     {realmBossCleared && (
                       <span className="inline-flex items-center gap-1 rounded-md bg-[#E4F2EC] px-2.5 py-1 font-semibold text-[#1C6B4E]">
@@ -378,8 +408,12 @@ export const QuestMapView: React.FC<QuestMapViewProps> = ({
                   </div>
                 </div>
 
-                {/* 4 Connected Nodes Path (Stage 1 -> Stage 2 -> Stage 3 -> BOSS) */}
-                <div className="relative mt-5 grid gap-4 md:grid-cols-4">
+                {/* Connected Nodes Path (3x2 for 6-node realms, 4x1 for 4-node realms) */}
+                <div
+                  className={`relative mt-5 grid gap-4 ${
+                    realmNodes.length > 4 ? 'md:grid-cols-3' : 'md:grid-cols-4'
+                  }`}
+                >
                   {realmNodes.map((node, i) => {
                     const isBoss = node.kind === 'boss';
                     const isLocked = node.status === 'locked';

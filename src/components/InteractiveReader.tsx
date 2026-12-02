@@ -35,7 +35,9 @@ export const InteractiveReader: React.FC<InteractiveReaderProps> = ({
   onCompleteReading,
   onRecordMistakes,
 }) => {
+  const hasReadHints = passage.sentences.some((s) => Boolean(s.readHint));
   const [showTranslation, setShowTranslation] = React.useState(false);
+  const [showReadHints, setShowReadHints] = React.useState(true);
   const [activeSentenceIdx, setActiveSentenceIdx] = React.useState<number | null>(null);
   const [isPlayingAll, setIsPlayingAll] = React.useState(false);
   const [selectedWord, setSelectedWord] = React.useState<string | null>(null);
@@ -80,14 +82,18 @@ export const InteractiveReader: React.FC<InteractiveReaderProps> = ({
     stopSpeaking();
   };
 
-  const playSingleSentence = (idx: number) => {
+  const playSingleSentence = (idx: number, slow = false) => {
     playingRef.current = false;
     setIsPlayingAll(false);
     setActiveSentenceIdx(idx);
-    speakText(passage.sentences[idx].en, audioSettings, {
-      onEnd: () => setActiveSentenceIdx(null),
-      onError: () => setActiveSentenceIdx(null),
-    });
+    speakText(
+      passage.sentences[idx].en,
+      slow ? { ...audioSettings, rate: 0.68 } : audioSettings,
+      {
+        onEnd: () => setActiveSentenceIdx(null),
+        onError: () => setActiveSentenceIdx(null),
+      }
+    );
   };
 
   const renderClickableText = (text: string) => {
@@ -181,6 +187,16 @@ export const InteractiveReader: React.FC<InteractiveReaderProps> = ({
                 </>
               )}
             </button>
+
+            {hasReadHints && (
+              <button
+                type="button"
+                onClick={() => setShowReadHints((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#DFD9CB] bg-[#FAEDE2] px-3.5 py-2 text-xs font-semibold text-[#8F3F0C] hover:border-[#C8641E]"
+              >
+                {showReadHints ? 'Sembunyikan Cara Baca' : 'Tampilkan Cara Baca'}
+              </button>
+            )}
           </div>
         </div>
 
@@ -205,27 +221,44 @@ export const InteractiveReader: React.FC<InteractiveReaderProps> = ({
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <button
-                      type="button"
-                      onClick={() => playSingleSentence(idx)}
-                      aria-label={`Putar kalimat ${idx + 1}`}
-                      className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors ${
-                        isCurrent
-                          ? 'bg-[#C8641E] text-white'
-                          : 'bg-[#E9E4D8] text-[#0F3D2E] hover:bg-[#0F3D2E] hover:text-white'
-                      }`}
-                    >
-                      <Volume2 className="h-3.5 w-3.5" />
-                    </button>
+                    <div className="mt-1 flex shrink-0 flex-col gap-1">
+                      <button
+                        type="button"
+                        onClick={() => playSingleSentence(idx, false)}
+                        aria-label={`Putar kalimat ${idx + 1}`}
+                        title="Putar normal"
+                        className={`flex h-7 w-7 items-center justify-center rounded-md transition-colors ${
+                          isCurrent
+                            ? 'bg-[#C8641E] text-white'
+                            : 'bg-[#E9E4D8] text-[#0F3D2E] hover:bg-[#0F3D2E] hover:text-white'
+                        }`}
+                      >
+                        <Volume2 className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => playSingleSentence(idx, true)}
+                        aria-label={`Putar pelan kalimat ${idx + 1}`}
+                        title="Putar pelan (0.7x)"
+                        className="rounded bg-[#EFECE3] px-1 py-0.5 font-mono text-[10px] font-bold text-[#8F3F0C] hover:bg-[#FAEDE2]"
+                      >
+                        0.7x
+                      </button>
+                    </div>
                     <div className="min-w-0 flex-1">
                       <p className="reading-prose text-[17px] leading-[1.78]">
                         {sent.speaker && (
-                          <span className="mr-2 font-sans text-xs font-bold uppercase tracking-wider text-[#0F3D2E]">
+                          <span className="mr-2 font-sans text-xs font-bold text-[#0F3D2E]">
                             {sent.speaker}:
                           </span>
                         )}
                         {renderClickableText(sent.en)}
                       </p>
+                      {showReadHints && sent.readHint && (
+                        <p className="mt-1 font-mono text-xs text-[#8F3F0C]">
+                          Baca: {sent.readHint}
+                        </p>
+                      )}
                       {showTranslation && (
                         <p className="mt-1.5 text-sm leading-relaxed text-[#4B5A53]">
                           {sent.id}

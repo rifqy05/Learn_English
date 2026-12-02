@@ -48,6 +48,12 @@ import type { UnitTab } from './components/UnitWorkspace';
 const ZeroStarterView = lazy(() =>
   import('./components/ZeroStarterView').then((m) => ({ default: m.ZeroStarterView }))
 );
+const BeginnerVocabView = lazy(() =>
+  import('./components/BeginnerVocabView').then((m) => ({ default: m.BeginnerVocabView }))
+);
+const BeginnerArcadeView = lazy(() =>
+  import('./components/BeginnerArcadeView').then((m) => ({ default: m.BeginnerArcadeView }))
+);
 const RoleplayView = lazy(() =>
   import('./components/RoleplayView').then((m) => ({ default: m.RoleplayView }))
 );
@@ -345,6 +351,36 @@ export function App() {
       };
     });
     showToast('Simulasi roleplay tuntas! (+35 XP)');
+  };
+
+  const handleToggleMasteredBeginnerWord = (wordId: string) => {
+    setProgress((prev) => {
+      const list = prev.masteredBeginnerWords || [];
+      const exists = list.includes(wordId);
+      if (!exists) playSfx('correct', prev.sfxEnabled);
+      return {
+        ...prev,
+        masteredBeginnerWords: exists
+          ? list.filter((id) => id !== wordId)
+          : [...list, wordId],
+        xp: exists ? prev.xp : prev.xp + 5,
+      };
+    });
+  };
+
+  const handleCompleteArcadeRound = (
+    earnedXp: number,
+    maxCombo: number,
+    modeLabel: string
+  ) => {
+    playSfx('quest', progress.sfxEnabled);
+    setProgress((prev) => ({
+      ...prev,
+      arcadeRoundsCompleted: (prev.arcadeRoundsCompleted || 0) + 1,
+      arcadeBestCombo: Math.max(prev.arcadeBestCombo || 0, maxCombo),
+      xp: prev.xp + earnedXp,
+    }));
+    showToast(`Ronde ${modeLabel} selesai! +${earnedXp} XP`);
   };
 
   const handleRecordMistakes = React.useCallback(
@@ -729,6 +765,8 @@ export function App() {
             onClaimDailyQuest={handleClaimDailyQuest}
             onToggleSandboxMode={handleToggleSandboxMode}
             onOpenZeroStart={() => handleNavigate('zero-start')}
+            onOpenBeginnerVocab={() => handleNavigate('beginner-vocab')}
+            onOpenBeginnerArcade={() => handleNavigate('beginner-arcade')}
           />
         )}
 
@@ -769,6 +807,29 @@ export function App() {
               onLaunchPlanAction={handleLaunchPlanAction}
               onAddPhraseToSrs={handleAddToSrs}
               onGainXp={handleGainXp}
+            />
+          )}
+
+          {route === 'beginner-vocab' && (
+            <BeginnerVocabView
+              audioSettings={progress.audio}
+              masteredWords={progress.masteredBeginnerWords || []}
+              savedVocabIds={savedVocabIds}
+              sfxEnabled={progress.sfxEnabled}
+              onToggleMasteredWord={handleToggleMasteredBeginnerWord}
+              onAddToSrs={handleAddToSrs}
+              onGainXp={handleGainXp}
+            />
+          )}
+
+          {route === 'beginner-arcade' && (
+            <BeginnerArcadeView
+              audioSettings={progress.audio}
+              sfxEnabled={progress.sfxEnabled}
+              arcadeRoundsCompleted={progress.arcadeRoundsCompleted || 0}
+              arcadeBestCombo={progress.arcadeBestCombo || 0}
+              onCompleteRound={handleCompleteArcadeRound}
+              onRecordMistakes={handleRecordMistakes}
             />
           )}
 

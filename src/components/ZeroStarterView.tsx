@@ -2,6 +2,7 @@ import React from 'react';
 import {
   AlertCircle,
   ArrowRight,
+  Blocks,
   BookmarkPlus,
   CalendarCheck2,
   Check,
@@ -24,10 +25,15 @@ import {
   type DayPlanStep,
   type SurvivalPhrase,
 } from '../data/beginnerStudio';
+import {
+  SENTENCE_PATTERNS,
+  SENTENCE_PATTERN_CATEGORIES,
+  type PatternCategory,
+} from '../data/sentencePatterns';
 import type { AudioSettings, VocabItem } from '../types/curriculum';
 import { speakText } from '../utils/speech';
 
-export type ZeroTab = 'plan30' | 'alphabet' | 'numbers' | 'phrases' | 'svo';
+export type ZeroTab = 'plan30' | 'alphabet' | 'numbers' | 'phrases' | 'patterns' | 'svo';
 
 interface ZeroStarterViewProps {
   audioSettings: AudioSettings;
@@ -118,6 +124,12 @@ export const ZeroStarterView: React.FC<ZeroStarterViewProps> = ({
   const [phraseCat, setPhraseCat] = React.useState<string>('Penyelamat Saat Tidak Paham');
   const [phraseQuery, setPhraseQuery] = React.useState('');
 
+  // 30 Sentence Patterns Interactive Slots
+  const [patternCat, setPatternCat] = React.useState<PatternCategory>('Keinginan & Kebutuhan');
+  const [selectedSlotByPattern, setSelectedSlotByPattern] = React.useState<Record<string, number>>(
+    {}
+  );
+
   // SVO Lego Builder
   const [svoS, setSvoS] = React.useState(0);
   const [svoV, setSvoV] = React.useState(1);
@@ -197,7 +209,8 @@ export const ZeroStarterView: React.FC<ZeroStarterViewProps> = ({
     { id: 'alphabet', label: '2. Papan A–Z & Ejaan', icon: Type },
     { id: 'numbers', label: '3. Angka & Jam Visual', icon: Clock },
     { id: 'phrases', label: '4. 100 Frasa Survival', icon: MessageSquareHeart },
-    { id: 'svo', label: '5. Lego Kalimat SVO', icon: Puzzle },
+    { id: 'patterns', label: '5. 30 Pola Kalimat', icon: Blocks },
+    { id: 'svo', label: '6. Lego Kalimat SVO', icon: Puzzle },
   ];
 
   return (
@@ -802,7 +815,160 @@ export const ZeroStarterView: React.FC<ZeroStarterViewProps> = ({
         </div>
       )}
 
-      {/* TAB 5: VISUAL SVO & ADJECTIVE-ORDER LEGO SENTENCE BUILDER */}
+      {/* TAB 5: 30 SPOKEN SENTENCE PATTERNS (CHUNKING BUILDER) */}
+      {tab === 'patterns' && (
+        <section className="rounded-xl border border-[#DFD9CB] bg-white p-6 space-y-5">
+          <div>
+            <h2 className="font-serif text-2xl font-semibold text-[#17211D]">
+              30 Pola Kalimat Siap Pakai (Tinggal Ganti Ujungnya!)
+            </h2>
+            <p className="mt-1 text-sm text-[#4B5A53]">
+              Daripada menghafal ribuan kalimat satu per satu, cukup kuasai 30 pola inti ini lalu klik variasi kata di bawah tiap pola untuk menyusun ratusan kalimat sehari-hari dengan cepat.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {SENTENCE_PATTERN_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setPatternCat(cat)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  patternCat === cat
+                    ? 'bg-[#0F3D2E] text-white'
+                    : 'bg-[#FAF9F5] text-[#32423B] hover:bg-[#EAE5D9]'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-4">
+            {SENTENCE_PATTERNS.filter((p) => p.category === patternCat).map((pattern) => {
+              const slotIdx = selectedSlotByPattern[pattern.id] ?? 0;
+              const slot = pattern.slots[slotIdx] || pattern.slots[0];
+              const fullEn = `${pattern.prefixEn}${slot.en}${pattern.suffixEn || ''}`;
+              const fullId = `${pattern.prefixId}${slot.id}${pattern.suffixId || ''}`;
+              const srsId = `${pattern.id}-slot-${slotIdx}`;
+              const isSaved = savedVocabIds.has(srsId);
+
+              return (
+                <div key={pattern.id} className="rounded-xl bg-[#FAF9F5] p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <span className="rounded bg-[#0F3D2E] px-2 py-0.5 font-mono text-[11px] font-bold text-[#F4B47B]">
+                        {pattern.formulaEn}
+                      </span>
+                      <div className="mt-1 text-xs font-medium text-[#4B5A53]">
+                        Arti pola: {pattern.formulaId}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => speakText(fullEn, audioSettings)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F3D2E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#17523F]"
+                      >
+                        <Volume2 className="h-3.5 w-3.5" /> Dengar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          speakText(fullEn, { ...audioSettings, rate: 0.68 })
+                        }
+                        className="rounded-lg bg-white px-2.5 py-1.5 font-mono text-[11px] font-bold text-[#8F3F0C] hover:bg-[#FAEDE2]"
+                      >
+                        0.7x Pelan
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isSaved}
+                        onClick={() =>
+                          onAddPhraseToSrs({
+                            id: srsId,
+                            word: fullEn,
+                            ipa: slot.readHint,
+                            readHint: slot.readHint,
+                            pos: 'sentence pattern',
+                            meaningId: fullId,
+                            exampleEn: fullEn,
+                            exampleId: fullId,
+                            level: 'Pre-A1',
+                            unitId: 'patterns-30',
+                          })
+                        }
+                        className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold ${
+                          isSaved
+                            ? 'bg-[#DDF0E7] text-[#1C6B4E]'
+                            : 'bg-white text-[#0F3D2E] hover:bg-[#EFECE3]'
+                        }`}
+                      >
+                        {isSaved ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" /> Di SRS
+                          </>
+                        ) : (
+                          <>
+                            <BookmarkPlus className="h-3.5 w-3.5" /> + SRS
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Live assembled sentence */}
+                  <div className="mt-3 rounded-lg bg-white p-3.5">
+                    <div className="font-serif text-lg font-semibold text-[#17211D]">
+                      <span className="text-[#0F3D2E]">{pattern.prefixEn}</span>
+                      <span className="underline decoration-[#C8641E] decoration-2 underline-offset-4">
+                        {slot.en}
+                      </span>
+                      {pattern.suffixEn}
+                    </div>
+                    <div className="mt-1 font-mono text-xs text-[#8F3F0C]">
+                      Baca: {slot.readHint}
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-[#32423B]">
+                      {fullId}
+                    </div>
+                  </div>
+
+                  {/* Clickable Slot Chips */}
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {pattern.slots.map((opt, idx) => (
+                      <button
+                        key={opt.en}
+                        type="button"
+                        onClick={() =>
+                          setSelectedSlotByPattern((prev) => ({
+                            ...prev,
+                            [pattern.id]: idx,
+                          }))
+                        }
+                        className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                          slotIdx === idx
+                            ? 'bg-[#C8641E] text-white'
+                            : 'bg-white text-[#17211D] hover:bg-[#EFECE3]'
+                        }`}
+                      >
+                        {opt.en}
+                      </button>
+                    ))}
+                  </div>
+
+                  <p className="mt-2.5 text-xs text-[#697871]">
+                    Catatan: {pattern.tipId}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* TAB 6: VISUAL SVO & ADJECTIVE-ORDER LEGO SENTENCE BUILDER */}
       {tab === 'svo' && (
         <section className="rounded-xl border border-[#DFD9CB] bg-white p-6 space-y-6">
           <div>
